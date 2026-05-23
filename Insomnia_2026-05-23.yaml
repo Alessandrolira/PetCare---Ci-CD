@@ -1,0 +1,1023 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: PetCare API
+meta:
+  id: wrk_f3b5375d81b64c3999ce1d562eb1bea1
+  created: 1776008274786
+  modified: 1776008274786
+  description: ""
+collection:
+  - name: 🔐 Auth
+    meta:
+      id: fld_e6493a28e39144ee93b68296944d2920
+      created: 1776008274803
+      modified: 1776008274803
+      sortKey: -1776008274803
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/auth/login"
+        name: Login
+        meta:
+          id: req_94b8ed2f39774738afd16cb621b427d6
+          created: 1776008274806
+          modified: 1779548554966
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274806
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "email": "alessandro@petcare.com",
+              "password": "senha123"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 👤 Tutor
+    meta:
+      id: fld_a500af44ea1a49df81f9f93c83c2a624
+      created: 1776008274811
+      modified: 1776008274811
+      sortKey: -1776008274811
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/tutor/create"
+        name: Criar Tutor
+        meta:
+          id: req_431dc5f7258740c2bd8a9d9ef9f9f4c6
+          created: 1776008274814
+          modified: 1779504822146
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274814
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Alessandro Lira",
+              "email": "alessandro@petcare.com",
+              "cpf": "49072836871",
+              "phone": "11999999998",
+              "address": "Rua das Flores, 100, São Paulo - SP",
+              "password": "senha123"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/tutor/find-all"
+        name: Listar Todos os Tutores
+        meta:
+          id: req_44e1493fd56a414eacac550eb0ca427d
+          created: 1776008274818
+          modified: 1776011402313
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274818
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0dXRvckBwZXRjYXJlLmNvbSIsImlhdCI6MTc3NjAxMTM5MCwiZXhwIjoxNzc2MDE0OTkwLCJ0dXRvcklkIjoiZjA4MDM5ZWQtZjUyMS00ZGM4LWE5NTctMTEwZjdlNTFjMDhlIiwicm9sZSI6IlRVVE9SIiwibmFtZSI6IkFsZXNzYW5kcm8gTGlyYSIsInVzZXJJZCI6ImNjNDc1MmY2LWE2ZjUtNDE4MS05ODkyLTFjOWI4NjE5NzVhOSIsImVtYWlsIjoidHV0b3JAcGV0Y2FyZS5jb20ifQ.ZQJxYKlQmUvge7dtLMn-ZAFUAM2xWr3c9WNf01QXNR0
+          prefix: ""
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/tutor/SEU_UUID_AQUI"
+        name: Buscar Tutor por ID
+        meta:
+          id: req_ad06d17a52b6433ebc680a0cfbc8d7d5
+          created: 1776008274822
+          modified: 1776008274822
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274822
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/tutor/email/tutor@petcare.com"
+        name: Buscar Tutor por Email
+        meta:
+          id: req_56fcdb8bffe04b4798cac81a89a1fea0
+          created: 1776008274825
+          modified: 1776008274825
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274825
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/tutor/cpf/12345678901"
+        name: Buscar Tutor por CPF
+        meta:
+          id: req_c2a842865e7b471e99c8ae96af515d58
+          created: 1776008274828
+          modified: 1776008274828
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274828
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/tutor/phone/11999999999"
+        name: Buscar Tutor por Telefone
+        meta:
+          id: req_1c20797ef4814974984047033d928e1b
+          created: 1776008274831
+          modified: 1776008274831
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274831
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/tutor/pet/SEU_PET_UUID_AQUI"
+        name: Buscar Tutores por Pet
+        meta:
+          id: req_a86915807013476890c31b4098e3db04
+          created: 1776008274835
+          modified: 1776008274835
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274835
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/tutor/exists/SEU_UUID_AQUI"
+        name: Verificar se Tutor Existe (ID)
+        meta:
+          id: req_1d0c4dbf526949eab2ecc50a11a2a9a8
+          created: 1776008274838
+          modified: 1776008274838
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274838
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/tutor/exists/email/tutor@petcare.com"
+        name: Verificar se Tutor Existe (Email)
+        meta:
+          id: req_da34a8d7e81a4dc48f567a54924e2073
+          created: 1776008274842
+          modified: 1776008274842
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274842
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/tutor/update/SEU_UUID_AQUI"
+        name: Atualizar Tutor
+        meta:
+          id: req_e8270101f92649198462cd5adfd359e9
+          created: 1776008274845
+          modified: 1776008274845
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274845
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Alessandro Lira Atualizado",
+              "email": "tutor_novo@petcare.com",
+              "cpf": "12345678901",
+              "phone": "11988888888",
+              "address": "Av. Paulista, 1000, São Paulo - SP",
+              "password": "novaSenha456"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/tutor/delete/SEU_UUID_AQUI"
+        name: Deletar Tutor
+        meta:
+          id: req_7db2a2a120dd461f8be1d71788c869cf
+          created: 1776008274848
+          modified: 1776008274848
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274848
+        method: DELETE
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 🐾 Pet
+    meta:
+      id: fld_4825df917a184c0ab6bff9f3318d5305
+      created: 1776008274850
+      modified: 1776008274850
+      sortKey: -1776008274850
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/pet/create"
+        name: Criar Pet
+        meta:
+          id: req_a01e2012ab0f4142b3a8eeb20870446d
+          created: 1776008274853
+          modified: 1776025374223
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274853
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Dev Ops Pet 2",
+              "especie": "gato",
+              "race": "persa",
+              "birthDate": "2005-11-10",
+              "weight": 12,
+              "sex": "FEMEA"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        authentication:
+          type: bearer
+          disabled: true
+          token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbGVzc2FuZHJvQHBldGNhcmUuY29tIiwiaWF0IjoxNzc2MDEzODIyLCJleHAiOjE3NzYwMTc0MjIsInR1dG9ySWQiOiJlMTMwNzcxMi01ZjE0LTQ2ZjEtOTUwYi05ODE4ODI3Y2EzY2EiLCJyb2xlIjoiVFVUT1IiLCJuYW1lIjoiQWxlc3NhbmRybyBMaXJhIiwidXNlcklkIjoiZTMwZTQxNzktMDViMC00ZTcxLWIxYmYtM2UOGYyOGEzMzY0IiwiZW1haWwiOiJhbGVzc2FuZHJvQHBldGNhcmUuY29tIn0.gUN8SEaeZUmTyiFMso2waLqBAFZmZqoc-YJ6_mzh1bs
+          prefix: ""
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/pet/find-all"
+        name: Listar Todos os Pets
+        meta:
+          id: req_6ed25b52a4f84e73b8ef1399f50735b3
+          created: 1776008274856
+          modified: 1776024923944
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274856
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbGVzc2FuZHJvQHBldGNhcmUuY29tIiwiaWF0IjoxNzc2MDEyMDUzLCJleHAiOjE3NzYwMTU2NTMsInR1dG9ySWQiOiI2M2YzNjlmMS0zZmE1LTQ3YjUtODA3OS0yMzE2ZWE4ZTcwY2IiLCJyb2xlIjoiVFVUT1IiLCJuYW1lIjoiQWxlc3NhbmRybyBMaXJhIiwidXNlcklkIjoiMjg0MjY3NTUtMDgwMC00MGUyLWJmM2EtNzc1NjI5MWZhOTg1IiwiZW1haWwiOiJhbGVzc2FuZHJvQHBldGNhcmUuY29tIn0.PBZsHXVExZflNVDRVn3TdOeI3xht0UZIJl5fOFEgzp0
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/pet/b684522d-b82b-450f-8c7f-bb969adeff1c"
+        name: Buscar Pet por ID
+        meta:
+          id: req_f93dfdd385654e06a69ea11f8707de33
+          created: 1776008274859
+          modified: 1776015308899
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274859
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/pet/tutor/SEU_TUTOR_UUID_AQUI"
+        name: Buscar Pets por Tutor
+        meta:
+          id: req_46692b34ed834888a98b2093f598a639
+          created: 1776008274862
+          modified: 1776008274862
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274862
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/pet/especie/cachorro"
+        name: Buscar Pets por Espécie
+        meta:
+          id: req_d2c1267a5e71424e9e63ba96a95057f4
+          created: 1776008274864
+          modified: 1776015214609
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274864
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/pet/SEU_PET_UUID_AQUI/tutor/SEU_TUTOR_UUID_AQUI"
+        name: Buscar Pet por ID + Tutor
+        meta:
+          id: req_8a34f16bc0b143c48033d3ce1e02ab72
+          created: 1776008274867
+          modified: 1776008274867
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274867
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/pet/update/db449e6e-a38c-4610-9c6a-3878b96033ca"
+        name: Atualizar Pet
+        meta:
+          id: req_86cac379c54e4392a9d21ccbc5e3c68e
+          created: 1776008274871
+          modified: 1776024937557
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274871
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Rex Atualizado",
+              "especie": "cachorro",
+              "race": "Pastor Alemão",
+              "birthDate": "2020-06-15",
+              "weight": 30.0,
+              "sex": "MACHO"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/pet/delete/db449e6e-a38c-4610-9c6a-3878b96033ca"
+        name: Deletar Pet
+        meta:
+          id: req_37a3c6f8175b4f74bc7b38636e238662
+          created: 1776008274874
+          modified: 1776024947052
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274874
+        method: DELETE
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 🩺 Veterinarian
+    meta:
+      id: fld_2dc4963e817e47dcb48b744a277ec23f
+      created: 1776008274878
+      modified: 1776008274878
+      sortKey: -1776008274878
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/veterinarian/create"
+        name: Criar Veterinário
+        meta:
+          id: req_5cb1eab0ae9a4af29d036cb5346df9fc
+          created: 1776008274880
+          modified: 1779548588588
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274880
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Dra. Jorge Igor",
+              "specialty": "Clínica Geral",
+              "phone": "11977777776",
+              "email": "vet1@petcare.com",
+              "crmv": "12385-SP",
+              "password": "senha123"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/veterinarian/find-all"
+        name: Listar Todos os Veterinários
+        meta:
+          id: req_79e7fbe378414f29bf6575bfc6ae9e73
+          created: 1776008274884
+          modified: 1776010867847
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274884
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        authentication:
+          type: bearer
+          token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0dXRvckBwZXRjYXJlLmNvbSIsImlhdCI6MTc3NjAxMDg1NCwiZXhwIjoxNzc2MDE0NDU0LCJ0dXRvcklkIjoiZjA4MDM5ZWQtZjUyMS00ZGM4LWE5NTctMTEwZjdlNTFjMDhlIiwicm9sZSI6IlRVVE9SIiwibmFtZSI6IkFsZXNzYW5kcm8gTGlyYSIsInVzZXJJZCI6ImNjNDc1MmY2LWE2ZjUtNDE4MS05ODkyLTFjOWI4NjE5NzVhOSIsImVtYWlsIjoidHV0b3JAcGV0Y2FyZS5jb20ifQ.BC05FRx8bTx-FzLW7DwjjudVqIvuIZLK8mcyjPSgtPs
+          prefix: ""
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/veterinarian/87e48c23-6982-452c-a5d6-7c34a2960ee7"
+        name: Buscar Veterinário por ID
+        meta:
+          id: req_c2c9f18180d74f199a853ff3c9ea318d
+          created: 1776008274888
+          modified: 1776009338011
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274888
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/veterinarian/update/86b5ff4b-5dca-4a2e-a09e-5c25e2005503"
+        name: Atualizar Veterinário
+        meta:
+          id: req_be92762b4f3a46a1a60394a79e83a892
+          created: 1776008274892
+          modified: 1779548646609
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274892
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Dra. Jorge Igor Souza",
+              "specialty": "Ortopedia Veterinária",
+              "phone": "119777777777",
+              "email": "vet3petcare.com",
+              "crmv": "12340-SP",
+              "password": "novaSenha456"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/veterinarian/delete/86b5ff4b-5dca-4a2e-a09e-5c25e2005503"
+        name: Deletar Veterinário
+        meta:
+          id: req_90bee5b6cdb44c94bcf27f0a75d5018d
+          created: 1776008274896
+          modified: 1779548678067
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274896
+        method: DELETE
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 📋 Consultation
+    meta:
+      id: fld_026c7b815b6644d9bb77aa2a001f566c
+      created: 1776008274900
+      modified: 1776008274900
+      sortKey: -1776008274900
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/consultation/create"
+        name: Criar Consulta
+        meta:
+          id: req_686b56a0d2fd4711a326e25141509a60
+          created: 1776008274904
+          modified: 1776010968430
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274904
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "date": "2026-05-20",
+              "diagnosis": null,
+              "prescription": null,
+              "observation": "Primeira consulta do pet",
+              "petId": "f08039ed-f521-4dc8-a957-110f7e51c08e",
+              "veterinarianId": "SEU_VET_UUID_AQUI"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/consultation/find-all"
+        name: Listar Todas as Consultas
+        meta:
+          id: req_635cd45751944e21aca89e9f7f2e49e5
+          created: 1776008274908
+          modified: 1776008274908
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274908
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/consultation/1"
+        name: Buscar Consulta por ID
+        meta:
+          id: req_f059f6648f064a3dbcd5e48bbd812e31
+          created: 1776008274911
+          modified: 1776008274911
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274911
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/consultation/veterinarian/SEU_VET_UUID_AQUI/upcoming"
+        name: Próximas Consultas do Veterinário
+        meta:
+          id: req_62eea0c64d814103b4532e8ef9c93d95
+          created: 1776008274914
+          modified: 1776008274914
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274914
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/consultation/update/1"
+        name: Atualizar Consulta (laudo médico)
+        meta:
+          id: req_95c296f9c43540f68d884ea359e193b1
+          created: 1776008274917
+          modified: 1776008274917
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274917
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "diagnosis": "Otite bilateral leve",
+              "prescription": "Otológico 2x ao dia por 7 dias",
+              "observation": "Retorno em 10 dias para reavaliação"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/consultation/delete/1"
+        name: Deletar Consulta
+        meta:
+          id: req_74562cb575894416862ae489eab6245b
+          created: 1776008274920
+          modified: 1776008274920
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274920
+        method: DELETE
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: 🚨 Alerts
+    meta:
+      id: fld_51df4a0bea704301aa8bd0d722f92bd6
+      created: 1776008274923
+      modified: 1776008274923
+      sortKey: -1776008274923
+      description: ""
+    children:
+      - url: "{{ _.base_url }}/alerts"
+        name: Criar Alerta
+        meta:
+          id: req_3a39fcc420044a28915406462c7b8e24
+          created: 1776008274925
+          modified: 1776008274925
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274925
+        method: POST
+        body:
+          mimeType: application/json
+          text: >-
+            {
+              "petId": "SEU_PET_UUID_AQUI",
+              "typeAlert": "Temperatura elevada",
+              "description": "Temperatura corporal acima de 40°C detectada pelo sensor",
+              "alertGravity": "ALTA"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/alerts/1/resolve"
+        name: Resolver Alerta
+        meta:
+          id: req_837e515519104f11a33ecc670971e191
+          created: 1776008274928
+          modified: 1776008274928
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274928
+        method: PATCH
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/alerts/pets/SEU_PET_UUID_AQUI"
+        name: Alertas por Pet
+        meta:
+          id: req_c4b4e05a387e4023b597ec7641888ca3
+          created: 1776008274930
+          modified: 1776008274930
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274930
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/alerts/pets/SEU_PET_UUID_AQUI/pending"
+        name: Alertas Pendentes por Pet
+        meta:
+          id: req_e33d52f32d944eebbc9738caaf1bc991
+          created: 1776008274934
+          modified: 1776008274934
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274934
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/alerts/tutors/SEU_TUTOR_UUID_AQUI"
+        name: Alertas por Tutor
+        meta:
+          id: req_753d4a28a6e841c9a7ffe827522b57d9
+          created: 1776008274936
+          modified: 1776008274936
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274936
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/alerts/pending/count"
+        name: Contagem de Alertas Pendentes
+        meta:
+          id: req_1c5cb8e7b2c14d04b2b2387778082b72
+          created: 1776008274938
+          modified: 1776008274938
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274938
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/alerts/recent?days=7"
+        name: Alertas Recentes
+        meta:
+          id: req_ad179106fcbd40b29fbc1b782219b525
+          created: 1776008274940
+          modified: 1776008274940
+          isPrivate: false
+          description: ""
+          sortKey: -1776008274940
+        method: GET
+        headers:
+          - name: Authorization
+            value: Bearer {{ _.token }}
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_750b9bde00dc75ce2eaaabb5be1ab7759c7c676d
+    created: 1776008275389
+    modified: 1779547557805
+  cookies:
+    - id: 5e3649a8-c1a0-4060-bcbb-6341c8da8959
+      key: ARRAffinity
+      value: b65d950a21e083b8c1ca45c8e2c087bc922e120f93898d906c159f4b0f7a782e
+      domain: petcare-backend-rm560512.azurewebsites.net
+      path: /
+      secure: true
+      httpOnly: true
+      hostOnly: false
+    - id: f140bd31-9bed-4840-9499-168bc96f086b
+      key: ARRAffinitySameSite
+      value: b65d950a21e083b8c1ca45c8e2c087bc922e120f93898d906c159f4b0f7a782e
+      domain: petcare-backend-rm560512.azurewebsites.net
+      path: /
+      secure: true
+      httpOnly: true
+      hostOnly: false
+environments:
+  name: Base Environment
+  meta:
+    id: env_f7b10e53fbff4e2bbdcb4ea5366f8a80
+    created: 1776008274799
+    modified: 1779548572758
+    isPrivate: false
+  data:
+    base_url: https://petcare-backend-rm560512.azurewebsites.net
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbGVzc2FuZHJvQHBldGNhcmUuY29tIiwiaWF0IjoxNzc5NTQ4NTcxLCJleHAiOjE3Nzk1NTIxNzEsInR1dG9ySWQiOiJkNGZiY2JlMy1mOTcxLTQwMDUtYWJhMy1jM2VkN2IxZjNiZTAiLCJyb2xlIjoiVFVUT1IiLCJuYW1lIjoiQWxlc3NhbmRybyBMaXJhIiwidXNlcklkIjoiNzI0NTQyYjktZGE4OC00OWQ1LWFkNzAtMTYxN2UxNjdlNjliIiwiZW1haWwiOiJhbGVzc2FuZHJvQHBldGNhcmUuY29tIn0.mrzERYz8wVguhY4a4XbX2Uz-tqrXpJhIotqRaeu7smU
